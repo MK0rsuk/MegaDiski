@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGADISKI — Восстановление и покраска дисков в СПб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            graphite: {
+              950: '#0b0d10',
+              900: '#12151a',
+              800: '#1a1e26',
+              700: '#252a34',
+            },
+            caliper: {
+              500: '#e11d48',
+              600: '#be123c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0d10;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+    .caliper-glow {
+      box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.55);
+    }
+    .ba-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #e11d48;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    .ba-range::-moz-range-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #e11d48;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-graphite-950 text-slate-100 antialiased selection:bg-rose-500/30 selection:text-white">
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-graphite-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#" class="flex shrink-0 items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v6M12 15v6M3 12h6M15 12h6" />
+          </svg>
+        </div>
+        <span class="whitespace-nowrap text-base font-extrabold tracking-tight text-white sm:text-lg">
+          MEGA<span class="text-caliper-500">DISKI</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#calculator" class="hover:text-white transition">Калькулятор</a>
+        <a href="#cases" class="hover:text-white transition">До / После</a>
+        <a href="#contacts" class="hover:text-white transition">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Правка 1: компактный текст кнопки на мобильных, чтобы логотип не обрезался -->
+        <button
+          type="button"
+          data-open-callback
+          class="whitespace-nowrap rounded-xl bg-caliper-500 px-3 py-2 text-xs font-semibold text-white caliper-glow hover:bg-caliper-600 active:scale-[0.99] transition sm:px-4 sm:py-2.5 sm:text-sm"
+        >
+          <span class="sm:hidden">Звонок</span>
+          <span class="hidden sm:inline">Записаться на звонок</span>
+        </button>
+
+        <button
+          id="menuBtn"
+          type="button"
+          aria-label="Открыть меню"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-graphite-800 text-slate-200 hover:bg-graphite-700 md:hidden"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-graphite-900 px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-slate-200">
+        <a href="#calculator" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Калькулятор и цены</a>
+        <a href="#cases" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Кейсы «До / После»</a>
+        <a href="#contacts" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ПЕРВЫЙ ЭКРАН (Правка 4: более плотный заголовок и отступы на мобильном) -->
+    <section class="relative overflow-hidden border-b border-white/5">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300">
+            <span class="h-2 w-2 rounded-full bg-rose-500"></span>
+            Санкт-Петербург · ул. Маршала Говорова, 29К
+          </div>
+
+          <h1 class="mt-4 text-[28px] leading-[1.12] font-extrabold tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+            Восстановление и покраска дисков с точностью до миллиметра
+          </h1>
+
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-lg">
+            Порошковая покраска, алмазная проточка на ЧПУ, правка геометрии и аргонная сварка. Оставьте заявку на звонок — мастер уточнит радиус, состояние дисков и назовёт понятный расчёт.
+          </p>
+
+          <div class="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              data-open-callback
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-caliper-500 px-6 py-3.5 text-sm font-semibold text-white caliper-glow hover:bg-caliper-600 active:scale-[0.99] transition sm:text-base"
+            >
+              <span>Записаться на звонок</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a
+              href="#calculator"
+              class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-graphite-800/80 px-6 py-3.5 text-sm font-semibold text-slate-100 hover:bg-graphite-700 transition sm:text-base"
+            >
+              Рассчитать по радиусу
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-graphite-900/90 p-4">
+              <div class="text-[11px] font-bold tracking-wider text-caliper-500 uppercase">Гарантия 01</div>
+              <div class="mt-1 text-sm font-semibold text-white">Фиксация цены в договоре</div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Согласованная смета не меняется в процессе работ.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-graphite-900/90 p-4">
+              <div class="text-[11px] font-bold tracking-wider text-caliper-500 uppercase">Гарантия 02</div>
+              <div class="mt-1 text-sm font-semibold text-white">Бесплатная проверка геометрии</div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Оценим радиальное и осевое биение при сдаче.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-graphite-900/90 p-4">
+              <div class="text-[11px] font-bold tracking-wider text-caliper-500 uppercase">Гарантия 03</div>
+              <div class="mt-1 text-sm font-semibold text-white">Фотоотчёт по этапам</div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Фиксируем дефекты, пескоструй, грунт и финиш.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-white/10 bg-graphite-900 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Быстрый ориентир</div>
+                <h2 class="mt-1 text-lg font-bold text-white">Регламент и сроки</h2>
+              </div>
+              <span class="whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                Открыто сегодня
+              </span>
+            </div>
+
+            <div class="mt-5 divide-y divide-white/10 text-sm">
+              <div class="flex items-center justify-between gap-3 py-3">
+                <span class="text-slate-300">Порошковая покраска</span>
+                <span class="whitespace-nowrap font-semibold text-white">от 11 200 ₽ / 4 диска</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-3">
+                <span class="text-slate-300">Алмазная проточка</span>
+                <span class="whitespace-nowrap font-semibold text-white">от 10 000 ₽ / 4 диска</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-3">
+                <span class="text-slate-300">Правка геометрии</span>
+                <span class="whitespace-nowrap font-semibold text-white">от 1500 ₽ / диск</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-3">
+                <span class="text-slate-300">Аргонная сварка</span>
+                <span class="whitespace-nowrap font-semibold text-white">от 1000 ₽ / шов</span>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-slate-400">
+              Гарантия до 3 лет на порошковое покрытие, работа с OEM-оттенками и составными дисками.
+            </p>
+
+            <button
+              type="button"
+              data-open-callback
+              class="mt-5 w-full rounded-2xl border border-white/15 bg-graphite-800 px-4 py-3 text-sm font-semibold text-white hover:bg-graphite-700 transition"
+            >
+              Подобрать время звонка мастера
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР И ЦЕНЫ -->
+    <section id="calculator" class="border-b border-white/5 py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div class="text-xs font-bold tracking-wider text-caliper-500 uppercase">Калькулятор-ориентир</div>
+            <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Выберите услугу и радиус</h2>
+            <p class="mt-2 max-w-2xl text-sm text-slate-400">
+              Без полотен предупреждений: базовая вилка видна сразу, а нюансы собраны в отдельной вкладке.
+            </p>
+          </div>
+
+          <div class="inline-flex self-start rounded-2xl border border-white/10 bg-graphite-900 p-1">
+            <button id="tabPrices" type="button" class="rounded-xl bg-caliper-500 px-4 py-2 text-xs font-semibold text-white transition sm:text-sm">
+              Услуги и цены
+            </button>
+            <button id="tabNotes" type="button" class="rounded-xl px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition sm:text-sm">
+              Условия и доплаты
+            </button>
+          </div>
+        </div>
+
+        <div id="pricesPanel" class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="rounded-3xl border border-white/10 bg-graphite-900 p-5 sm:p-6 lg:col-span-7">
+            <div class="text-xs font-semibold tracking-wider text-slate-400 uppercase">1. Услуга</div>
+            <div id="serviceButtons" class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+
+            <div class="mt-6 text-xs font-semibold tracking-wider text-slate-400 uppercase">2. Диаметр диска</div>
+            <div id="radiusButtons" class="mt-3 flex flex-wrap gap-2"></div>
+
+            <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-graphite-800 text-xs uppercase tracking-wider text-slate-400">
+                  <tr>
+                    <th class="whitespace-nowrap px-4 py-2.5 font-semibold">Радиус</th>
+                    <th class="whitespace-nowrap px-4 py-2.5 font-semibold">Единица</th>
+                    <th class="whitespace-nowrap px-4 py-2.5 text-right font-semibold">Ориентир</th>
+                  </tr>
+                </thead>
+                <tbody id="priceTableBody" class="divide-y divide-white/5"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-3xl border border-white/10 bg-graphite-900 p-5 sm:p-6 lg:col-span-5">
+            <div>
+              <div class="text-xs font-bold tracking-wider text-caliper-500 uppercase">Предварительная вилка</div>
+              <h3 id="summaryService" class="mt-2 text-2xl font-extrabold text-white">Алмазная проточка</h3>
+              <p id="summaryDesc" class="mt-2 text-sm leading-relaxed text-slate-400">
+                Восстановление лицевой части на станке с ЧПУ и защита прозрачным лаком.
+              </p>
+
+              <div class="mt-6 rounded-2xl border border-white/10 bg-graphite-950 p-5">
+                <div class="text-xs text-slate-400">
+                  Радиус <span id="summaryRadius" class="font-semibold text-white">R18</span>
+                </div>
+                <div id="summaryPrice" class="mt-1 text-4xl font-extrabold tracking-tight text-white">10 000 ₽</div>
+                <div id="summaryUnit" class="mt-1 text-xs text-slate-400">за комплект из 4 дисков</div>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-caliper-500"></span>
+                  <span>Бесплатная диагностика геометрии при приёмке</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-caliper-500"></span>
+                  <span>Точная смета фиксируется после осмотра в договоре</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-caliper-500"></span>
+                  <span>Фотоотчёт по каждому этапу восстановления</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              id="calcCallbackBtn"
+              class="mt-6 w-full rounded-2xl bg-caliper-500 px-5 py-3.5 text-sm font-semibold text-white caliper-glow hover:bg-caliper-600 transition sm:text-base"
+            >
+              Записаться на звонок по этому расчёту
+            </button>
+          </div>
+        </div>
+
+        <div id="notesPanel" class="mt-6 hidden grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-graphite-900 p-5">
+            <h3 class="text-base font-bold text-white">Оттенки и материалы</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Базовая палитра RAL входит в стандартный расчёт. Термоэмали, сложные OEM-цвета (BMW, Porsche, Mercedes) и двухцветный окрас рассчитываются отдельно после подбора.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-graphite-900 p-5">
+            <h3 class="text-base font-bold text-white">Состояние и дефекты</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Глубокая коррозия (более 20% поверхности), трещины и сильные деформации требуют дополнительных работ — они согласуются с вами до старта.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-graphite-900 p-5">
+            <h3 class="text-base font-bold text-white">Сроки и гарантия</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Стандартный срок работ — от 2 до 5 рабочих дней в зависимости от загрузки. На порошковое покрытие действует гарантия до 3 лет.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- НОВАЯ СЕКЦИЯ: ПРОИЗВОДСТВЕННЫЙ ЦИКЛ И УСЛУГИ (из присланных фото) -->
+    <section id="process" class="border-b border-white/5 py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <div class="text-xs font-bold tracking-wider text-caliper-500 uppercase">Оборудование и технологии</div>
+            <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Как мы восстанавливаем диски</h2>
+          </div>
+          <p class="max-w-md text-xs text-slate-400 sm:text-right sm:text-sm">
+            Полный цикл работ в собственной мастерской — от пескоструя и аргона до кастомных колпачков и суппортов.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <!-- 1. Смывка старой краски химией -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1272.png" alt="Смывка старой краски химией" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1272+%D0%A1%D0%BC%D1%8B%D0%B2%D0%BA%D0%B0';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">01</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Смывка старой краски</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Бережное химическое снятие старого ЛКП без повреждения металла.</p>
+            </div>
+          </div>
+
+          <!-- 2. Пескоструй -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1273.png" alt="Пескоструйная обработка диска" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1273+%D0%9F%D0%B5%D1%81%D0%BA%D0%BE%D1%81%D1%82%D1%80%D1%83%D0%B9';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">02</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Пескоструйная обработка</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Бережное удаление старого ЛКП, окислов и глубокой коррозии в камере.</p>
+            </div>
+          </div>
+
+          <!-- 3. Ручная подготовка -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1274.png" alt="Ручная шлифовка и подготовка диска" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1274+%D0%A8%D0%BB%D0%B8%D1%84%D0%BE%D0%B2%D0%BA%D0%B0';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">03</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Подготовка и шлифовка</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Устранение сколов, царапин и мелкой бордюрки перед грунтованием.</p>
+            </div>
+          </div>
+
+          <!-- 4. Правка геометрии -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1281.png" alt="Станок для правки геометрии дисков" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1281+%D0%9F%D1%80%D0%B0%D0%B2%D0%BA%D0%B0';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">04</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Правка геометрии</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Выправление радиального и осевого биения на гидравлическом стенде.</p>
+            </div>
+          </div>
+
+          <!-- 5. Сварка аргоном -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1280.png" alt="Восстановление и сварка аргоном" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1280+%D0%90%D1%80%D0%B3%D0%BE%D0%BD';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">05</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Аргонная сварка</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Наплавление недостающих фрагментов и ремонт трещин обода.</p>
+            </div>
+          </div>
+
+          <!-- 6. Порошковая покраска -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1275.png" alt="Порошковая покраска дисков" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1275+%D0%9F%D0%BE%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B0';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">06</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Порошковая покраска</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Равномерное нанесение полимерного слоя и запекание в печи.</p>
+            </div>
+          </div>
+
+          <!-- 7. Алмазная проточка -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1276.png" alt="Алмазная проточка дисков на ЧПУ" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1276+%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D1%87%D0%BA%D0%B0';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">07</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Алмазная проточка</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Зеркальный заводской срез лицевой части на станке с ЧПУ.</p>
+            </div>
+          </div>
+
+          <!-- 8. Составные диски -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1282.png" alt="Обслуживание 2-х и 3-х составных дисков" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1282+%D0%A1%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BD%D1%8B%D0%B5';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">08</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Составные диски</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Разборка, покраска центров в Candy/металлик и сборка 2–3 составных дисков.</p>
+            </div>
+          </div>
+
+          <!-- 9. Покраска суппортов -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1279.png" alt="Покраска тормозных суппортов AMG" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1279+%D0%A1%D1%83%D0%BF%D0%BF%D0%BE%D1%80%D1%82%D1%8B';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">09</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Покраска суппортов</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Термостойкий окрас и нанесение любых логотипов под лак.</p>
+            </div>
+          </div>
+
+          <!-- 10. Центральные колпачки -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1277.png" alt="Покраска центральных колпачков" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1277+%D0%9A%D0%BE%D0%BB%D0%BF%D0%B0%D1%87%D0%BA%D0%B8';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">10</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Реставрация колпачков</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Подбор цвета и покраска пластиковых и металлических заглушек.</p>
+            </div>
+          </div>
+
+          <!-- 11. Именные заглушки -->
+          <div class="group overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition hover:border-caliper-500/50">
+            <div class="relative aspect-[16/10] overflow-hidden bg-graphite-950">
+              <img src="images/IMG_1278.png" alt="Изготовление именных заглушек" onerror="this.onerror=null;this.src='https://placehold.co/640x400/12151a/94a3b8?text=IMG_1278+%D0%97%D0%B0%D0%B3%D0%BB%D1%83%D1%88%D0%BA%D0%B8';" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-graphite-950/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-caliper-500 backdrop-blur-sm">11</span>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white">Именные заглушки</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Изготовление кастомных центральных колпачков по параметрам диска.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КЕЙСЫ «ДО / ПОСЛЕ» -->
+    <section id="cases" class="border-b border-white/5 py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-xs font-bold tracking-wider text-caliper-500 uppercase">Портфолио</div>
+        <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Кейсы «До / После»</h2>
+
+        <div id="caseFilters" class="mt-4 flex flex-wrap gap-2"></div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="rounded-3xl border border-white/10 bg-graphite-900 p-4 sm:p-5 lg:col-span-7">
+            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-graphite-950 select-none">
+              <!-- Слой «После» (базовый, на всю площадь) -->
+              <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6" style="background: linear-gradient(135deg, #161920 0%, #0b0d10 100%);">
+                <img
+                  id="caseAfterImg"
+                  src="https://placehold.co/1200x750/12151a/e2e8f0?text=AFTER+%E2%80%94+Вставьте+фото+со+старого+сайта"
+                  alt="Фото диска после восстановления"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1200x750/12151a/e2e8f0?text=AFTER';"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/40"></div>
+                <div class="relative z-10 flex items-center justify-end">
+                  <span id="caseRadiusBadge" class="rounded-md bg-graphite-800/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">R20</span>
+                </div>
+                <div class="relative z-10 flex justify-end">
+                  <span class="text-xs font-medium text-slate-200 drop-shadow">ПОСЛЕ · идеальный кант и геометрия</span>
+                </div>
+              </div>
+
+              <!-- Правка 2: слой «До» обрезается через clip-path без сжатия содержимого -->
+              <div
+                id="beforeLayer"
+                class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6"
+                style="clip-path: inset(0 50% 0 0); background: linear-gradient(135deg, #2b221e 0%, #3d312c 55%, #1c1715 100%);"
+              >
+                <img
+                  id="caseBeforeImg"
+                  src="https://placehold.co/1200x750/2b221e/fde68a?text=BEFORE+%E2%80%94+Вставьте+фото+со+старого+сайта"
+                  alt="Фото диска до восстановления"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2b221e/fde68a?text=BEFORE';"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/40"></div>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="rounded-md bg-amber-500/80 px-2.5 py-1 text-[11px] font-semibold text-graphite-950 backdrop-blur-sm">ДО</span>
+                </div>
+                <div class="relative z-10 truncate text-xs font-medium text-amber-100 drop-shadow" id="caseDefectText">Бордюрная обдирка, окислы, биение</div>
+              </div>
+
+              <!-- Разделительная линия -->
+              <div id="dividerLine" class="pointer-events-none absolute inset-y-0 w-0.5 bg-white/90" style="left: 50%;"></div>
+
+              <!-- Ползунок -->
+              <input
+                id="baSlider"
+                type="range"
+                min="5"
+                max="95"
+                value="50"
+                aria-label="Сравнить До и После"
+                class="ba-range absolute inset-0 z-10 h-full w-full"
+              />
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">Перетаскивайте ползунок, чтобы сравнить «До» и «После»</span>
+              <div class="flex gap-2">
+                <button type="button" data-ba-preset="95" class="rounded-lg border border-white/10 bg-graphite-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-graphite-700">Только «До»</button>
+                <button type="button" data-ba-preset="50" class="rounded-lg border border-white/10 bg-graphite-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-graphite-700">50/50</button>
+                <button type="button" data-ba-preset="5" class="rounded-lg border border-white/10 bg-graphite-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-graphite-700">Только «После»</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="caseList" class="flex flex-col gap-3 lg:col-span-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-graphite-900 p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div>
+            <div class="text-xs font-bold tracking-wider text-caliper-500 uppercase">Мастерская в Санкт-Петербурге</div>
+            <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">ул. Маршала Говорова, 29К</h2>
+            <!-- Правка 4: whitespace-nowrap для телефона и почты -->
+            <p class="mt-2 text-sm text-slate-300 sm:text-base">
+              Ежедневно · Телефон: <a href="tel:+79219470303" class="whitespace-nowrap font-semibold text-white underline decoration-rose-500/60 underline-offset-4">+7 (921) 947-03-03</a> · Почта: <span class="whitespace-nowrap text-slate-200">info@megadiski.ru</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            data-open-callback
+            class="shrink-0 rounded-2xl bg-caliper-500 px-7 py-3.5 text-sm font-semibold text-white caliper-glow hover:bg-caliper-600 transition sm:text-base"
+          >
+            Записаться на звонок
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/5 py-6 text-center text-xs text-slate-500">
+    MEGADISKI · Прототип главной страницы (редакция с акцентом на конверсию)
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЗАПИСИ НА ЗВОНОК -->
+  <div id="callbackModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-graphite-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-extrabold text-white">Записаться на звонок</h3>
+          <p class="mt-1 text-xs text-slate-400">Мастер перезвонит в течение 15 минут и уточнит расчёт.</p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Закрыть" class="rounded-lg p-1.5 text-slate-400 hover:bg-graphite-800 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="callbackForm" class="mt-5 space-y-4">
+        <div>
+          <label for="cbName" class="block text-xs font-semibold text-slate-300">Ваше имя</label>
+          <input id="cbName" type="text" required placeholder="Александр" class="mt-1.5 w-full rounded-xl border border-white/10 bg-graphite-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-caliper-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="cbPhone" class="block text-xs font-semibold text-slate-300">Телефон</label>
+          <input id="cbPhone" type="tel" required placeholder="+7 (921) 000-00-00" class="mt-1.5 w-full rounded-xl border border-white/10 bg-graphite-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-caliper-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="cbNote" class="block text-xs font-semibold text-slate-300">Комментарий / расчёт</label>
+          <textarea id="cbNote" rows="2" placeholder="Например: R18, алмазная проточка" class="mt-1.5 w-full rounded-xl border border-white/10 bg-graphite-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-caliper-500 focus:outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full rounded-2xl bg-caliper-500 px-5 py-3 text-sm font-semibold text-white caliper-glow hover:bg-caliper-600 transition">
+          Жду звонка мастера
+        </button>
+      </form>
+
+      <div id="callbackSuccess" class="mt-5 hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
+        <div class="text-sm font-bold text-emerald-300">Заявка принята!</div>
+        <p class="mt-1 text-xs text-slate-300">Мы уже передали контакты мастеру — скоро свяжемся.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const services = [
+        {
+          id: 'paint',
+          name: 'Порошковая покраска',
+          shortUnit: 'Комплект · 4 диска',
+          unitText: 'за комплект из 4 дисков',
+          desc: 'Полная пескоструйная обработка, грунт, полимерный цвет RAL и защитный лак.',
+          rows: [
+            { radius: 'R13–R17', unit: '4 диска', price: '11 200 ₽' },
+            { radius: 'R18', unit: '4 диска', price: '14 000 ₽' },
+            { radius: 'R19', unit: '4 диска', price: '15 600 ₽' },
+            { radius: 'R20', unit: '4 диска', price: '18 000 ₽' },
+            { radius: 'R21', unit: '4 диска', price: '20 800 ₽' },
+            { radius: 'R22', unit: '4 диска', price: '23 400 ₽' },
+            { radius: 'R23–R24', unit: '4 диска', price: 'от 24 000 ₽' },
+          ],
+        },
+        {
+          id: 'cnc',
+          name: 'Алмазная проточка',
+          shortUnit: 'Комплект · 4 диска',
+          unitText: 'за комплект из 4 дисков',
+          desc: 'Восстановление лицевой части на станке с ЧПУ и защита прозрачным лаком.',
+          rows: [
+            { radius: 'R13–R17', unit: '4 диска', price: '10 000 ₽' },
+            { radius: 'R18', unit: '4 диска', price: '10 000 ₽' },
+            { radius: 'R19', unit: '4 диска', price: '12 000 ₽' },
+            { radius: 'R20', unit: '4 диска', price: '14 000 ₽' },
+            { radius: 'R21', unit: '4 диска', price: '16 000 ₽' },
+            { radius: 'R22', unit: '4 диска', price: '18 000 ₽' },
+            { radius: 'R23–R24', unit: '4 диска', price: 'от 20 000 ₽' },
+          ],
+        },
+        {
+          id: 'straight',
+          name: 'Правка геометрии',
+          shortUnit: 'За 1 диск · радиус/ось',
+          unitText: 'за 1 диск',
+          desc: 'Устранение радиального и осевого биения с контролем на стенде.',
+          rows: [
+            { radius: 'R13–R17', unit: '1 диск', price: '1 500 ₽' },
+            { radius: 'R18', unit: '1 диск', price: '1 500 ₽' },
+            { radius: 'R19', unit: '1 диск', price: '2 000 ₽' },
+            { radius: 'R20', unit: '1 диск', price: '2 500 ₽' },
+            { radius: 'R21', unit: '1 диск', price: '3 000 ₽' },
+            { radius: 'R22', unit: '1 диск', price: '3 500 ₽' },
+            { radius: 'R23–R24', unit: '1 диск', price: 'от 4 000 ₽' },
+          ],
+        },
+        {
+          id: 'argon',
+          name: 'Аргонная сварка',
+          shortUnit: 'Ориентир · за 1 участок',
+          unitText: 'за 1 шов / участок',
+          desc: 'Ремонт трещин, сколов и наплавление недостающего металла аргоном.',
+          rows: [
+            { radius: 'R13–R17', unit: '1 участок', price: 'от 1 000 ₽' },
+            { radius: 'R18', unit: '1 участок', price: 'от 1 200 ₽' },
+            { radius: 'R19', unit: '1 участок', price: 'от 1 500 ₽' },
+            { radius: 'R20', unit: '1 участок', price: 'от 1 800 ₽' },
+            { radius: 'R21', unit: '1 участок', price: 'от 2 000 ₽' },
+            { radius: 'R22', unit: '1 участок', price: 'от 2 200 ₽' },
+            { radius: 'R23–R24', unit: '1 участок', price: 'от 2 500 ₽' },
+          ],
+        },
+      ];
+
+      const cases = [
+        {
+          id: 'c1',
+          cat: 'paint',
+          title: 'Porsche Cayenne · Графитовый мат',
+          radius: 'R21',
+          defect: 'Окислы под лаком, глубокая бордюрка',
+          result: 'Пескоструй, грунт, порошок графит',
+          // Вставьте прямые URL фото со старого сайта megadiski.ru
+          beforeImg: 'https://placehold.co/1200x750/2b221e/fde68a?text=Porsche+Cayenne+DO',
+          afterImg: 'https://placehold.co/1200x750/12151a/e2e8f0?text=Porsche+Cayenne+POSLE',
+        },
+        {
+          id: 'c2',
+          cat: 'cnc',
+          title: 'BMW X5 · Алмазная проточка',
+          radius: 'R20',
+          defect: 'Бордюрная обдирка, окислы, биение',
+          result: 'Проточка ЧПУ, прозрачный лак',
+          beforeImg: 'https://placehold.co/1200x750/2b221e/fde68a?text=BMW+X5+DO',
+          afterImg: 'https://placehold.co/1200x750/12151a/e2e8f0?text=BMW+X5+POSLE',
+        },
+        {
+          id: 'c3',
+          cat: 'repair',
+          title: 'Audi A6 · Правка и сварка трещины',
+          radius: 'R19',
+          defect: 'Радиальное биение и трещина обода',
+          result: 'Аргонный шов, правка в ноль, баланс',
+          beforeImg: 'https://placehold.co/1200x750/2b221e/fde68a?text=Audi+A6+DO',
+          afterImg: 'https://placehold.co/1200x750/12151a/e2e8f0?text=Audi+A6+POSLE',
+        },
+      ];
+
+      let currentServiceIndex = 1;
+      let currentRadiusIndex = 1;
+      let currentCaseFilter = 'all';
+      let currentCaseId = 'c2';
+
+      const serviceButtonsEl = document.getElementById('serviceButtons');
+      const radiusButtonsEl = document.getElementById('radiusButtons');
+      const priceTableBodyEl = document.getElementById('priceTableBody');
+      const summaryServiceEl = document.getElementById('summaryService');
+      const summaryDescEl = document.getElementById('summaryDesc');
+      const summaryRadiusEl = document.getElementById('summaryRadius');
+      const summaryPriceEl = document.getElementById('summaryPrice');
+      const summaryUnitEl = document.getElementById('summaryUnit');
+
+      function renderCalculator() {
+        const svc = services[currentServiceIndex];
+        const row = svc.rows[currentRadiusIndex];
+
+        serviceButtonsEl.innerHTML = '';
+        services.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            idx === currentServiceIndex
+              ? 'rounded-2xl border border-caliper-500 bg-caliper-500/15 p-3.5 text-left transition'
+              : 'rounded-2xl border border-white/10 bg-graphite-950 p-3.5 text-left hover:border-white/25 transition';
+          btn.innerHTML = `<div class="text-sm font-bold text-white">${s.name}</div><div class="mt-0.5 text-xs text-slate-400">${s.shortUnit}</div>`;
+          btn.addEventListener('click', () => {
+            currentServiceIndex = idx;
+            renderCalculator();
+          });
+          serviceButtonsEl.appendChild(btn);
+        });
+
+        radiusButtonsEl.innerHTML = '';
+        svc.rows.forEach((r, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            idx === currentRadiusIndex
+              ? 'whitespace-nowrap rounded-xl bg-caliper-500 px-3.5 py-2 text-xs font-bold text-white transition'
+              : 'whitespace-nowrap rounded-xl border border-white/10 bg-graphite-950 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-white/25 transition';
+          btn.textContent = r.radius;
+          btn.addEventListener('click', () => {
+            currentRadiusIndex = idx;
+            renderCalculator();
+          });
+          radiusButtonsEl.appendChild(btn);
+        });
+
+        // Правка 3: whitespace-nowrap во всех ячейках таблицы цен
+        priceTableBodyEl.innerHTML = '';
+        svc.rows.forEach((r, idx) => {
+          const tr = document.createElement('tr');
+          tr.className = idx === currentRadiusIndex ? 'bg-rose-500/10 font-semibold text-white' : 'text-slate-300';
+          tr.innerHTML = `
+            <td class="whitespace-nowrap px-4 py-2.5">${r.radius}</td>
+            <td class="whitespace-nowrap px-4 py-2.5 text-slate-400">${r.unit}</td>
+            <td class="whitespace-nowrap px-4 py-2.5 text-right">${r.price}</td>
+          `;
+          priceTableBodyEl.appendChild(tr);
+        });
+
+        summaryServiceEl.textContent = svc.name;
+        summaryDescEl.textContent = svc.desc;
+        summaryRadiusEl.textContent = row.radius;
+        summaryPriceEl.textContent = row.price;
+        summaryUnitEl.textContent = svc.unitText;
+      }
+
+      // Вкладки прайса
+      const tabPrices = document.getElementById('tabPrices');
+      const tabNotes = document.getElementById('tabNotes');
+      const pricesPanel = document.getElementById('pricesPanel');
+      const notesPanel = document.getElementById('notesPanel');
+
+      tabPrices.addEventListener('click', () => {
+        tabPrices.className = 'rounded-xl bg-caliper-500 px-4 py-2 text-xs font-semibold text-white transition sm:text-sm';
+        tabNotes.className = 'rounded-xl px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition sm:text-sm';
+        pricesPanel.classList.remove('hidden');
+        notesPanel.classList.add('hidden');
+        notesPanel.classList.remove('grid');
+      });
+
+      tabNotes.addEventListener('click', () => {
+        tabNotes.className = 'rounded-xl bg-caliper-500 px-4 py-2 text-xs font-semibold text-white transition sm:text-sm';
+        tabPrices.className = 'rounded-xl px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition sm:text-sm';
+        pricesPanel.classList.add('hidden');
+        notesPanel.classList.remove('hidden');
+        notesPanel.classList.add('grid');
+      });
+
+      // Кейсы «До / После»
+      const caseFiltersEl = document.getElementById('caseFilters');
+      const caseListEl = document.getElementById('caseList');
+      const caseRadiusBadgeEl = document.getElementById('caseRadiusBadge');
+      const caseDefectTextEl = document.getElementById('caseDefectText');
+      const caseBeforeImgEl = document.getElementById('caseBeforeImg');
+      const caseAfterImgEl = document.getElementById('caseAfterImg');
+      const beforeLayerEl = document.getElementById('beforeLayer');
+      const dividerLineEl = document.getElementById('dividerLine');
+      const baSliderEl = document.getElementById('baSlider');
+
+      const filterDefs = [
+        { id: 'all', label: 'Все' },
+        { id: 'paint', label: 'Покраска' },
+        { id: 'cnc', label: 'Проточка' },
+        { id: 'repair', label: 'Правка и аргон' },
+      ];
+
+      function renderCases() {
+        caseFiltersEl.innerHTML = '';
+        filterDefs.forEach((f) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            f.id === currentCaseFilter
+              ? 'rounded-xl bg-caliper-500 px-3.5 py-1.5 text-xs font-semibold text-white transition'
+              : 'rounded-xl border border-white/10 bg-graphite-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition';
+          btn.textContent = f.label;
+          btn.addEventListener('click', () => {
+            currentCaseFilter = f.id;
+            const visible = cases.filter((c) => f.id === 'all' || c.cat === f.id);
+            if (visible.length) currentCaseId = visible[0].id;
+            renderCases();
+          });
+          caseFiltersEl.appendChild(btn);
+        });
+
+        const visible = cases.filter((c) => currentCaseFilter === 'all' || c.cat === currentCaseFilter);
+        caseListEl.innerHTML = '';
+        visible.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            c.id === currentCaseId
+              ? 'rounded-2xl border border-caliper-500 bg-caliper-500/10 p-4 text-left transition'
+              : 'rounded-2xl border border-white/10 bg-graphite-900 p-4 text-left hover:border-white/25 transition';
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-white">${c.title}</span>
+              <span class="rounded-md bg-graphite-800 px-2 py-0.5 text-[11px] font-semibold text-slate-200">${c.radius}</span>
+            </div>
+            <p class="mt-1.5 text-xs text-slate-400">${c.defect} → ${c.result}</p>
+          `;
+          btn.addEventListener('click', () => {
+            currentCaseId = c.id;
+            renderCases();
+          });
+          caseListEl.appendChild(btn);
+        });
+
+        const active = cases.find((c) => c.id === currentCaseId) || visible[0];
+        if (active) {
+          caseRadiusBadgeEl.textContent = active.radius;
+          caseDefectTextEl.textContent = active.defect;
+          if (caseBeforeImgEl && active.beforeImg) caseBeforeImgEl.src = active.beforeImg;
+          if (caseAfterImgEl && active.afterImg) caseAfterImgEl.src = active.afterImg;
+        }
+      }
+
+      // Правка 2: плавная обрезка через clip-path
+      function setSliderPos(val) {
+        const clamped = Math.max(5, Math.min(95, Number(val)));
+        baSliderEl.value = clamped;
+        beforeLayerEl.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        dividerLineEl.style.left = clamped + '%';
+      }
+
+      baSliderEl.addEventListener('input', (e) => setSliderPos(e.target.value));
+      document.querySelectorAll('[data-ba-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => setSliderPos(btn.getAttribute('data-ba-preset')));
+      });
+
+      // Мобильное меню
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      // Модальное окно
+      const modal = document.getElementById('callbackModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const callbackForm = document.getElementById('callbackForm');
+      const callbackSuccess = document.getElementById('callbackSuccess');
+      const cbNote = document.getElementById('cbNote');
+
+      function openModal(prefill) {
+        callbackForm.classList.remove('hidden');
+        callbackSuccess.classList.add('hidden');
+        if (prefill) cbNote.value = prefill;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-open-callback]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(''));
+      });
+
+      document.getElementById('calcCallbackBtn').addEventListener('click', () => {
+        const svc = services[currentServiceIndex];
+        const row = svc.rows[currentRadiusIndex];
+        openModal(`${svc.name}, ${row.radius} (${row.price})`);
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      callbackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        callbackForm.classList.add('hidden');
+        callbackSuccess.classList.remove('hidden');
+      });
+
+      renderCalculator();
+      renderCases();
+      setSliderPos(50);
+    })();
+  </script>
+</body>
+</html>
