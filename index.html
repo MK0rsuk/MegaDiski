@@ -114,6 +114,7 @@
     <div id="mobileMenu" class="hidden border-t border-white/10 bg-graphite-900 px-4 py-3 md:hidden">
       <div class="flex flex-col gap-2 text-sm font-medium text-slate-200">
         <a href="#calculator" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Калькулятор и цены</a>
+        <a href="#process" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Технологии и этапы</a>
         <a href="#cases" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Кейсы «До / После»</a>
         <a href="#contacts" class="rounded-lg px-3 py-2 hover:bg-graphite-800">Контакты</a>
       </div>
@@ -121,22 +122,50 @@
   </header>
 
   <main>
-    <!-- ПЕРВЫЙ ЭКРАН (Правка 4: более плотный заголовок и отступы на мобильном) -->
-    <section class="relative overflow-hidden border-b border-white/5">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+    <!-- ПЕРВЫЙ ЭКРАН (HERO) -->
+    <section class="relative overflow-hidden border-b border-white/5 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-20">
+      <!-- Фоновое изображение с тёмным градиентом для читаемости текста -->
+      <div class="pointer-events-none absolute inset-0 -z-10">
+        <img
+          src="https://raw.githubusercontent.com/MK0rsuk/MegaDiski/main/images/IMG_1276.PNG"
+          alt=""
+          onerror="this.style.display='none';"
+          class="h-full w-full object-cover object-center opacity-50"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-graphite-950/80 via-graphite-950/65 to-graphite-950"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-graphite-950/90 via-graphite-950/55 to-transparent"></div>
+      </div>
+
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300">
-            <span class="h-2 w-2 rounded-full bg-rose-500"></span>
+          <div class="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-medium text-rose-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-caliper-500"></span>
             Санкт-Петербург · ул. Маршала Говорова, 29К
           </div>
 
-          <h1 class="mt-4 text-[28px] leading-[1.12] font-extrabold tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
-            Восстановление и покраска дисков с точностью до миллиметра
+          <h1 class="mt-4 text-[28px] leading-[1.15] font-extrabold tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+            Восстановление и покраска дисков <span class="text-caliper-500">как с завода</span>
           </h1>
 
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-lg">
-            Порошковая покраска, алмазная проточка на ЧПУ, правка геометрии и аргонная сварка. Оставьте заявку на звонок — мастер уточнит радиус, состояние дисков и назовёт понятный расчёт.
-          </p>
+          <div class="mt-3 max-w-xl space-y-2 text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
+            <p>
+              Вернём дискам идеальный вид и ровную геометрию — с гарантией до 3 лет:
+            </p>
+            <ul class="space-y-1.5 text-slate-200">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-caliper-500"></span>
+                <span>Порошковая покраска и алмазная проточка ЧПУ</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-caliper-500"></span>
+                <span>Правка геометрии и аргонная сварка</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-caliper-500"></span>
+                <span>Понятный расчёт по телефону за 2 минуты</span>
+              </li>
+            </ul>
+          </div>
 
           <div class="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
             <button
@@ -504,7 +533,7 @@
                   <span id="caseRadiusBadge" class="rounded-md bg-graphite-800/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">R20</span>
                 </div>
                 <div class="relative z-10 flex justify-end">
-                  <span class="text-xs font-medium text-slate-200 drop-shadow">ПОСЛЕ · идеальный кант и геометрия</span>
+                  <span class="max-w-[46%] text-right text-[10px] leading-tight font-medium text-slate-200 drop-shadow sm:max-w-none sm:text-xs">ПОСЛЕ · идеальный кант и геометрия</span>
                 </div>
               </div>
 
@@ -525,7 +554,7 @@
                 <div class="relative z-10 flex items-center justify-between">
                   <span class="rounded-md bg-amber-500/80 px-2.5 py-1 text-[11px] font-semibold text-graphite-950 backdrop-blur-sm">ДО</span>
                 </div>
-                <div class="relative z-10 truncate text-xs font-medium text-amber-100 drop-shadow" id="caseDefectText">Бордюрная обдирка, окислы, биение</div>
+                <div class="relative z-10 max-w-[46%] text-[10px] leading-tight font-medium text-amber-100 drop-shadow sm:max-w-none sm:truncate sm:text-xs" id="caseDefectText">Бордюрная обдирка, окислы, биение</div>
               </div>
 
               <!-- Разделительная линия -->
